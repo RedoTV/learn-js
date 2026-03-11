@@ -149,3 +149,160 @@ learning-proj/
 ## Следующий этап
 
 После завершения этой фазы начинается [phases/1-phase-javascript-core.md](phases/1-phase-javascript-core.md).
+
+---
+
+## Развернутое руководство: шаг за шагом
+
+Ниже — развернутые инструкции и шаблоны, которые помогут быстро пройти эту фазу без сомнений.
+
+### A. Проверка среды и инструменты
+
+1) Node.js
+
+- Команда для проверки версии:
+
+```bash
+node -v
+```
+
+- Рекомендуется LTS (на момент написания — 18.x/20.x+). Если версия отличается, обновите через nvm или официальные дистрибутивы.
+
+2) Package manager
+
+- Выбор: `npm` (по умолчанию), `pnpm` (экономит место), `yarn`.
+- Примеры команд:
+
+```bash
+npm -v
+pnpm -v
+yarn -v
+```
+
+3) Редактор
+
+- Рекомендация: VS Code. Установить расширения: `ESLint`, `Prettier`, `TypeScript`, `GitLens`.
+
+4) Терминал и среда
+
+- Рекомендуется использовать PowerShell/Windows Terminal / WSL на Windows для более привычных unix-команд.
+
+### B. Быстрая инициализация рабочего пространства
+
+1) Инициализация `package.json` в корне `sandbox` (если ещё не сделано):
+
+```bash
+cd d:/projects/learning-proj/sandbox
+npm init -y
+```
+
+2) Минимальный `package.json` (пример):
+
+```json
+{
+	"name": "learning-sandbox",
+	"type": "module",
+	"private": true,
+	"scripts": {
+		"smoke": "node smoke-test.js",
+		"test": "ts-node test.ts"
+	}
+}
+```
+
+3) Создать `notes/progress.md` и заполнить раздел `Weekly Rhythm` и `Daily Log` (см. шаблон ниже).
+
+### C. Настройка линтера и форматтера
+
+1) Установка зависимостей:
+
+```bash
+npm install -D eslint prettier eslint-config-prettier eslint-plugin-prettier
+npm install -D @typescript-eslint/parser @typescript-eslint/eslint-plugin
+```
+
+2) Пример `.eslintrc.json` для JS/TS проекта:
+
+```json
+{
+	"root": true,
+	"env": { "node": true, "es2021": true },
+	"parser": "@typescript-eslint/parser",
+	"plugins": ["@typescript-eslint", "prettier"],
+	"extends": ["eslint:recommended", "plugin:@typescript-eslint/recommended", "prettier"],
+	"rules": {
+		"prettier/prettier": "error"
+	}
+}
+```
+
+3) Пример `.prettierrc`:
+
+```json
+{
+	"semi": true,
+	"singleQuote": true,
+	"trailingComma": "es5",
+	"printWidth": 100
+}
+```
+
+4) Игнорирование файлов — создайте `.eslintignore` и `.prettierignore`, добавьте `node_modules`, `dist`, `coverage`.
+
+### D. VS Code Workspace настройка
+
+Создайте файл `.vscode/settings.json` в корне проекта с базовыми настройками:
+
+```json
+{
+	"editor.formatOnSave": true,
+	"editor.defaultFormatter": "esbenp.prettier-vscode",
+	"eslint.validate": ["javascript", "typescript"],
+	"files.exclude": { "node_modules": true, "dist": true }
+}
+```
+
+### E. Минимальный checklist (пошагово)
+
+1. Запустите `node -v` и `npm -v` — зафиксируйте версии в `notes/progress.md`.
+2. Инициализируйте `package.json` в `sandbox` (если нужно).
+3. Установите dev-зависимости для TypeScript и lint/formatter (если собираетесь использовать TS).
+4. Создайте `sandbox/smoke-test.js` и запустите `npm run smoke`.
+5. Добавьте инструкции для себя в `notes/progress.md` о том, где запускать короткие скрипты.
+
+### F. Шаблон `notes/progress.md` (расширенный)
+
+Добавьте разделы:
+
+- `Environment`: Node version, package manager, OS
+- `Editor`: extensions, key settings
+- `Weekly plan`: список задач
+- `Retrospective`: что получилось, что нет
+
+Пример записи:
+
+```
+Date: 2026-03-11
+Environment: Node v20.4.1, npm 9.8, Windows 10
+Editor: VS Code 1.7, ESLint, Prettier
+Today: init sandbox, run smoke-test, configured eslint
+Notes: need to decide between npm and pnpm
+```
+
+### G. Частые проблемы и как с ними справляться
+
+- Ошибка модулей (ESM vs CommonJS): проверьте `package.json` поле `type` и `tsconfig` опции `module`.
+- `ts-node` ошибки — убедитесь, что dev-зависимости установлены и `tsconfig` корректен.
+- Линтер ломает экспериментальную структуру — временно добавьте `// eslint-disable-next-line` для быстрого обхода.
+
+---
+
+## Ресурсы и ссылки
+
+- Node.js downloads: https://nodejs.org/
+- VS Code extensions: ESLint, Prettier, TypeScript, GitLens
+- ESLint config docs: https://eslint.org/docs/user-guide/configuring
+
+---
+
+Конец расширенного руководства по фазе 0.

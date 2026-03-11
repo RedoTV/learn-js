@@ -1,0 +1,63 @@
+## Node
+node_modules/
+**/node_modules/
+
+## Build outputs
+dist/
+build/
+out/
+.next/
+.vercel/
+.parcel-cache/
+.turbo/
+.cache/
+coverage/
+reports/
+*.tsbuildinfo
+
+## Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+## Env
+.env
+.env.*
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+## OS / editor
+.DS_Store
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+
+## TypeScript
+*.tscache
+
+## Database
+*.sqlite
+*.sqlite3
+*.db
+
+## Docker
+docker-compose.override.yml
+docker-compose.local.yml
+
+## Misc
+dist-*
+tmp/
+temp/
+*.log
+/.cache
+
+## Sandbox / local artifacts
+sandbox/dist/
+sandbox/node_modules/
+sandbox/package-lock.json

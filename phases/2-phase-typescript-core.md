@@ -202,3 +202,132 @@ sandbox/
 ## Следующий этап
 
 После завершения этой фазы переходи к [phases/3-phase-nodejs-core.md](phases/3-phase-nodejs-core.md).
+
+---
+
+## Развёрнутая книга по TypeScript — теория, примеры, упражнения
+
+Ниже представлены расширенные разделы, которые превратят короткую фазу в полноценную главу-книгу. Читай, повторяй, выполняй упражнения и сверяйся с решениями, которые я могу добавить отдельно.
+
+### A. Установка и рабочий процесс (повторение с деталями)
+
+1) Инициализация учебного проекта (рекомендуемый набор команд):
+
+```bash
+mkdir -p learning-ts && cd learning-ts
+npm init -y
+npm install -D typescript ts-node @types/node eslint @typescript-eslint/parser @typescript-eslint/eslint-plugin prettier eslint-config-prettier eslint-plugin-prettier vitest zod
+npx tsc --init
+```
+
+2) Минимальные скрипты в `package.json`:
+
+```json
+"scripts": {
+	"build": "tsc -p .",
+	"dev": "ts-node-dev --respawn --transpile-only src/index.ts",
+	"test": "vitest"
+}
+```
+
+3) Создать структуру папок:
+
+```text
+src/
+	models.ts
+	dto.ts
+	repo.ts
+	utils.ts
+	index.ts
+tests/
+```
+
+### B. Глубокая теория с примерами
+
+1) Narrowing и `unknown` — практический пример:
+
+```ts
+function parse(input: unknown) {
+	if (typeof input === 'string') return { type: 'string', value: input } as const;
+	if (typeof input === 'number') return { type: 'number', value: input } as const;
+	if (Array.isArray(input)) return { type: 'array', length: input.length } as const;
+	return { type: 'other' } as const;
+}
+
+const r = parse(JSON.parse('{"a":1}'));
+if (r.type === 'array') {
+	// r has narrowed type with length
+}
+```
+
+2) Generics — практическая заметка:
+
+- Generics полезны там, где алгоритм универсален, но ответственность за контракт лежит на вызывающем коде.
+- Не перегружайте типы: если generic делает сигнатуру сложной для чтения — возможно, он не нужен.
+
+Пример ограниченного generic:
+
+```ts
+function pluck<T, K extends keyof T>(items: T[], key: K): T[K][] {
+	return items.map(item => item[key]);
+}
+```
+
+3) Advanced: conditional types — пример для извлечения типа элемента массива:
+
+```ts
+type ElementType<T> = T extends (infer U)[] ? U : T;
+```
+
+### C. Runtime-валидация через `zod` (связь runtime и compile-time)
+
+1) Пример схемы и вывода типов:
+
+```ts
+import { z } from 'zod';
+
+const UserSchema = z.object({ id: z.string(), name: z.string(), email: z.string().email() });
+type User = z.infer<typeof UserSchema>;
+
+const raw = JSON.parse('{"id":"u1","name":"A","email":"a@b.com"}');
+const parsed = UserSchema.safeParse(raw);
+if (!parsed.success) {
+	// handle validation error
+}
+```
+
+2) Практика: оформите DTO через zod и используйте `z.infer` вместо ручного описания типов.
+
+### D. Практические задания — пошагово
+
+Задача A (базовая):
+
+- Создайте `models.ts` с типами `User`, `Product`, `Order`.
+- Напишите `dto.ts` с `CreateUserDto`, `UpdateUserDto` и `PublicUser`.
+
+Задача B (средняя):
+
+- Реализуйте `Repository<T>` в `repo.ts` с методами `create`, `getById`, `update`, `delete`, `list`.
+- Напишите тесты, которые проверяют корректность `update` и `delete`.
+
+Задача C (продвинутая):
+
+- Добавьте `zod`-валидацию для входящих данных и используйте её в тестах.
+- Реализуйте `Result<T,E>` и обработку ошибок через discriminated unions.
+
+### E. Проверочные вопросы и самопроверка
+
+1) Вопрос: в каких случаях `unknown` предпочтительнее `any`? Приведите минимум 2 примера.
+2) Вопрос: как избежать повторяющихся типов DTO и доменных сущностей? Опишите подход и пример.
+3) Вопрос: какие проблемы могут возникнуть при включении `strict` в существующем коде и как их решать по шагам?
+
+### F. Ресурсы и материалы для углубления
+
+- TypeScript Deep Dive (free book)
+- Official TypeScript Handbook
+- Zod docs: https://zod.dev
+- Articles on advanced types and performance
+
+---
+
+Если подтверждаете, могу автоматически: создать `phases/examples/phase-2/` (md-файлы с готовыми примерами и подсказками), а также `phases/answers/phase-2/` с решениями. Всё это будет внутри `phases/` и не будет трогать `sandbox`.
